@@ -1,0 +1,2 @@
+# Runtime dependencies: NONE (Python 3.10+ standard library only).
+# External emulator binaries (DeSmuME, mGBA) are supplied separately by the user.

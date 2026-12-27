@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portable-ds-launcher"
+version = "0.1.0"
+description = "Zero-dependency portable CLI/TUI launcher and cross-platform save synchronizer for NDS (DeSmuME) and GBA (mGBA)."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Carlos Paseta" },
+]
+keywords = ["launcher", "portable", "saves", "desmume", "mgba", "nds", "gba", "cli", "stdlib"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Games/Entertainment",
+    "Topic :: System :: Archiving",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "build==1.6.1",
+]
+
+[project.scripts]
+portable-ds-launcher = "portable_ds_launcher.launcher:cli_main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "e2e: end-to-end tests using synthetic placeholder ROMs and stub emulators",
+]

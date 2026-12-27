@@ -1,0 +1,38 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Portable card user content (NEVER commit)
+01_ROMS/
+02_SAVES/
+03_STATES/
+03_WINDOWS/
+04_LINUX/
+05_MACOS/
+06_CHEATS/
+06_DESMUME_HOME/
+*.nds
+*.gba
+*.dsv
+*.sav
+*.ds[0-9]
+*.dst
+*.cht
+*.dct
+*.exe
+*.appimage
+*.AppImage
+*.dmg
+*.bin
+*.bios
+
+# OS / editor noise
+.DS_Store
+._*
+.env

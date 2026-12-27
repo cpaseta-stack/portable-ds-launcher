@@ -1,0 +1,27 @@
+Portable DS Launcher
+Copyright (C) 2026 Carlos Paseta
+
+Original author:
+  Carlos Paseta
+
+Contributions and preparation notes:
+  This standalone repository was prepared from Carlos Paseta's original
+  portable NDS/GBA launcher script (`launcher.py`, Python 3 standard library
+  only). Packaging (`pyproject.toml`), configurable root/CLI arguments
+  (`--root`, `MICRODS_ROOT`), Linux remnant-sweep safety hardening
+  (per-session `MICRODS_SESSION_ID` markers, ancestor exclusion, system
+  executable exclusion, `EPERM` handling), missing-ROM guard, synthetic
+  fixture generator, automated/E2E test suite, CI workflow, and bilingual
+  documentation were assisted by Google Antigravity (Gemini) under the
+  supervision and review of Carlos Paseta.
+
+Third-party software referenced (NOT bundled or redistributed here):
+  - DeSmuME (GNU GPL v2.0) — https://github.com/TASEmulators/desmume
+  - mGBA (Mozilla Public License 2.0) — https://github.com/mgba-emu/mgba
+  - PortableApps.com Launcher wrapper (if supplied by user on Windows) —
+    https://portableapps.com/
+  - power-profiles-daemon / powerprofilesctl (optional Linux system tool,
+    GNU GPL v3.0) — https://gitlab.freedesktop.org/upower/power-profiles-daemon
+
+No ROMs, BIOS files, firmware, game saves, cheats, personal configurations,
+or third-party emulator binaries are included in this repository.
