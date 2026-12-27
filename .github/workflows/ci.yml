@@ -41,3 +41,33 @@ jobs:
           portable-ds-launcher --version
           python examples/create_synthetic_card.py "$RUNNER_TEMP/pdl-smoke" --non-executable
           printf '1\n8\n\n9\n' | portable-ds-launcher --root "$RUNNER_TEMP/pdl-smoke"
+
+  windows-verify:
+    runs-on: windows-2022
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install package and test dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          python -m pip install --no-deps .
+
+      - name: Run unit and integration tests
+        run: pytest -v -m "not e2e"
+
+      - name: Run Windows synthetic E2E tests
+        run: pytest -v -m e2e
+
+      - name: Verify CLI version and DS_CARD.bat wrapper
+        shell: cmd
+        run: |
+          portable-ds-launcher --version
+          wrappers\DS_CARD.bat --version

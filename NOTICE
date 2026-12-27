@@ -15,6 +15,13 @@ Contributions and preparation notes:
   documentation were assisted by Google Antigravity (Gemini) under the
   supervision and review of Carlos Paseta.
 
+  Windows integration review and patch verification (v0.1.1 candidate):
+  Comparison of Carlos Paseta's earlier standalone Hyperion components
+  (`dsroot/launcher.py`, `dsroot/DS_CARD.*`) confirmed they are superseded
+  by v0.1.0 except for a trailing-backslash quoting defect in
+  `wrappers/DS_CARD.bat`, fixed and covered by Windows synthetic tests
+  under Carlos Paseta's supervision.
+
 Third-party software referenced (NOT bundled or redistributed here):
   - DeSmuME (GNU GPL v2.0) — https://github.com/TASEmulators/desmume
   - mGBA (Mozilla Public License 2.0) — https://github.com/mgba-emu/mgba

@@ -1,7 +1,7 @@
 @echo off
 REM Portable kit root = directory containing this .bat. Avoids .pyc/__pycache__.
 setlocal
-set "SCRIPT_DIR=%~dp0"
+set "SCRIPT_DIR=%~dp0."
 set "PYTHONDONTWRITEBYTECODE=1"
 where portable-ds-launcher >nul 2>nul
 if %ERRORLEVEL% EQU 0 (

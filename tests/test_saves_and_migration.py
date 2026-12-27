@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import configparser
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -132,11 +133,16 @@ def test_prepare_mgba_work_rom_symlink_and_cheat_link(card_root: Path) -> None:
     launch = launcher._prepare_mgba_work_rom(rom)
     assert isinstance(launch, Path)
     assert launch == (card_root / "02_SAVES" / "Sample GBA").resolve() / "save.gba"
-    assert launch.is_symlink()
-    assert launch.resolve() == rom.resolve()
     dest_cht = launch.parent / "save.cht"
-    assert dest_cht.is_symlink()
-    assert dest_cht.resolve() == cheat_file.resolve()
+    if sys.platform != "win32" or launch.is_symlink():
+        assert launch.is_symlink()
+        assert launch.resolve() == rom.resolve()
+        assert dest_cht.is_symlink()
+        assert dest_cht.resolve() == cheat_file.resolve()
+    else:
+        # Unprivileged Windows accounts cannot create symlinks; verify copy fallback.
+        assert launch.read_bytes() == b"SYNTHETIC_GBA"
+        assert dest_cht.read_text(encoding="utf-8") == "SYNTHETIC_CHEAT"
 
 
 def test_prepare_mgba_work_rom_falls_back_to_copy_when_symlink_fails(

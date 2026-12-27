@@ -23,11 +23,12 @@ Zero-dependency portable CLI/TUI launcher and cross-platform save synchronizer f
 
 ## Tested Platforms & Limitations
 
-| Platform | Status in `0.1.0` | Notes |
+| Platform | Status in `0.1.1` | Notes |
 | --- | --- | --- |
-| **Linux Mint 22.3 (`x86_64`), Python 3.12.3** | **Tested & verified** | Unit, integration, and real-process E2E tests executed with synthetic stub emulators. |
-| **Ubuntu 24.04 (`x86_64`), Python 3.12** | **CI configured** | GitHub Actions workflow runs full unit, integration, E2E, and synthetic smoke checks. |
-| **Windows / macOS** | **Code paths preserved, not natively tested** | Covered by mocked/simulated unit tests only; verify with your local DeSmuME/mGBA builds before relying on save sync. |
+| **Windows 11 (`x86_64`), Python 3.12.10** | **Tested & verified (synthetic)** | Unit, integration, `DS_CARD.bat` wrapper, `desmume.ini` UTF-8 BOM, and Win32 subtree E2E tests verified with synthetic stubs; real emulators not tested. |
+| **Linux Mint 22.3 (`x86_64`), Python 3.12.3** | **Verified in `0.1.0`; `0.1.1` pending re-verification on Liris** | Unit, integration, and real-process E2E tests verified in `v0.1.0` with synthetic stub emulators. |
+| **Ubuntu 24.04 / Windows Server 2022, Python 3.12** | **CI configured** | GitHub Actions runs unit, integration, E2E, and smoke checks on both OSes (`ubuntu-24.04`, `windows-2022`). |
+| **macOS** | **Code paths preserved, not natively tested** | Verify with your local DeSmuME/mGBA builds before relying on save sync. |
 
 Additional limitations:
 - Tested against synthetic stub executables; behavior with future or custom builds of DeSmuME / mGBA may vary (see [docs/portable-saves.md](docs/portable-saves.md)).
@@ -111,6 +112,7 @@ pytest -v -m e2e
 ## Documentation
 
 - [Portable Save Architecture (`docs/portable-saves.md`)](docs/portable-saves.md)
+- [Changelog (`CHANGELOG.md`)](CHANGELOG.md)
 
 ## Authorship & Acknowledgments
 

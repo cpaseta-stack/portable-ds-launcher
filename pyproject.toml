@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "portable-ds-launcher"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency portable CLI/TUI launcher and cross-platform save synchronizer for NDS (DeSmuME) and GBA (mGBA)."
 readme = "README.md"
 license = "GPL-3.0-or-later"

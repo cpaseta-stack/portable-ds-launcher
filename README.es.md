@@ -23,11 +23,12 @@ Lanzador CLI/TUI portable sin dependencias externas y sincronizador multiplatafo
 
 ## Plataformas probadas y limitaciones
 
-| Plataforma | Estado en `0.1.0` | Notas |
+| Plataforma | Estado en `0.1.1` | Notas |
 | --- | --- | --- |
-| **Linux Mint 22.3 (`x86_64`), Python 3.12.3** | **Probada y verificada** | Pruebas unitarias, integración y E2E con procesos reales y emuladores stub sintéticos. |
-| **Ubuntu 24.04 (`x86_64`), Python 3.12** | **CI configurado** | El workflow de GitHub Actions ejecuta pruebas unitarias, integración, E2E y smoke check sintético. |
-| **Windows / macOS** | **Rutas de código conservadas, no probadas nativamente** | Cubiertas solo mediante pruebas simuladas; validar con sus builds locales de DeSmuME/mGBA antes de depender de la sincronización. |
+| **Windows 11 (`x86_64`), Python 3.12.10** | **Probada y verificada (sintética)** | Pruebas unitarias, integración, wrapper `DS_CARD.bat`, `desmume.ini` UTF-8 BOM y E2E de cierre de subárbolo Win32 con stubs sintéticos; emuladores reales no probados. |
+| **Linux Mint 22.3 (`x86_64`), Python 3.12.3** | **Verificada en `0.1.0`; `0.1.1` pendiente de reproducción en Liris** | Pruebas unitarias, integración y E2E con procesos reales y stubs sintéticos acreditadas en `v0.1.0`. |
+| **Ubuntu 24.04 / Windows Server 2022, Python 3.12** | **CI configurado** | GitHub Actions ejecuta pruebas unitarias, integración, E2E y smoke checks en ambos SO (`ubuntu-24.04`, `windows-2022`). |
+| **macOS** | **Rutas de código conservadas, no probada nativamente** | Validar con sus builds locales de DeSmuME/mGBA antes de depender de la sincronización. |
 
 Limitaciones adicionales:
 - Probado con ejecutables stub sintéticos; el comportamiento con builds futuras o personalizadas de DeSmuME / mGBA puede variar (ver [docs/portable-saves.md](docs/portable-saves.md)).
@@ -111,6 +112,7 @@ pytest -v -m e2e
 ## Documentación
 
 - [Arquitectura de guardado portable (`docs/portable-saves.md`)](docs/portable-saves.md)
+- [Registro de cambios (`CHANGELOG.md`)](CHANGELOG.md)
 
 ## Autoría y reconocimientos
 

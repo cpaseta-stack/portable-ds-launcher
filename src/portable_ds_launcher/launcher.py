@@ -16,7 +16,7 @@ import tempfile
 import time
 import zlib
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 if sys.platform == "win32":
     import ctypes
